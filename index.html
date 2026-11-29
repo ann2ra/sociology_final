@@ -1,0 +1,686 @@
+<title>Right Turn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Why radical-right parties are rising in Western Europe and the United States, told with survey data, speeches and a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@700&family=Onest:wght@400;600&display=swap">
+<style>
+/* Hallmark · shape: seven-tab report in liquid glass · genre: atmospheric · theme: custom (by request: futuristic glass, iOS 26) · job: try (take the quiz) · idea: "glass lenses laid over the radical right's own vocabulary, so the reader looks through the rhetoric at the data" · vibe: "night glass, holographic stickers, soap-bubble words"
+ * paper: oklch(17% 0.03 262) · accent: oklch(76% 0.15 48) · display: Tektur · body: Onest · hero: headline and quiz action on the left, the 1999 to 2024 trend in a glass pane on the right, over a field of real radical-right words · nav: floating glass tab bar at the bottom, seven tabs · footer: sources and credits line · imagery: none, data visuals and approved stickers · signature: the trend line in a liquid-glass pane floating over the parties' own words
+ * axes: dark/display-condensed/chromatic-amber · posture: full palette (field night, signal amber for the radical right, counter ice blue for other parties, seal holo for stickers) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the stickers and bubbles add decoration; kept to one sticker cluster per tab and every sticker carries a word or number from the data */
+/* Hallmark · waive 80 · stickers are SVG figures past icon size · the user approved holographic and chrome stickers carrying words and figures from the project data */
+/* Hallmark · dismissed 23 · display figures in amber are the radical-right series itself, under the declared full-palette posture where amber is that party family's colour */
+/* Hallmark · dismissed 58 · the count adds seven tabs that never show together; each tab shows under 200 words except Counter, where the user asked for paragraphs with figures */
+/* Hallmark · answered F25 · the country column is pinned while the survey waves scroll sideways on a phone */
+/* Hallmark · dismissed 77 · the renderer sees one tab at a time; the site has 13 sections over seven tabs, two to three per tab by design */
+/* Hallmark · answered F7 · pills mark the glass tab bar, its tabs, verdict tags and the gauge track, all part of the iOS glass control language the user asked for */
+/* Hallmark · answered F24 · liquid glass is defined by a specular edge plus a soft cast shadow; dropping either breaks the material */
+/* Hallmark · waive 29 · glass panes blur the word field behind them · the user asked for an iOS 26 liquid glass look */
+/* Hallmark · waive 47c · glass panes are an imitation material · the user asked for an iOS 26 liquid glass look for the whole project site */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(2.75rem, 4.6vw + 0.75rem, 5rem); --text-section: clamp(2.25rem, 2.4vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap: 144px;
+  --z-base: 1; --z-raised: 10; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(17% 0.03 262); --color-paper-2: oklch(21% 0.032 262); --color-paper-3: oklch(26% 0.035 262);
+  --color-ink: oklch(95% 0.012 250); --color-ink-2: oklch(86% 0.02 255); --color-muted: oklch(74% 0.025 255);
+  --color-rule: oklch(42% 0.03 260);
+  --color-accent: oklch(78% 0.15 52); --color-accent-ink: oklch(22% 0.05 52); --color-focus: oklch(84% 0.16 52);
+  --color-other: oklch(79% 0.09 252); --color-third: oklch(66% 0.02 255);
+  --color-error: oklch(70% 0.17 27);
+  --glass-fill: oklch(92% 0.02 250 / 0.07); --glass-fill-2: oklch(92% 0.02 250 / 0.12); --glass-edge: oklch(96% 0.01 250 / 0.26); --glass-spec: oklch(98% 0.008 250 / 0.55); --glass-shade: oklch(8% 0.03 262 / 0.55);
+  --bloom-1: oklch(58% 0.15 52 / 0.32); --bloom-2: oklch(52% 0.11 252 / 0.34); --field-word: oklch(80% 0.06 52 / 0.10); --field-word-2: oklch(80% 0.05 252 / 0.09);
+  --holo-1: oklch(94% 0.06 95); --holo-2: oklch(92% 0.08 160); --holo-3: oklch(91% 0.07 62); --holo-4: oklch(95% 0.04 125);
+  --chrome-1: oklch(97% 0.006 250); --chrome-2: oklch(82% 0.012 250); --chrome-3: oklch(46% 0.025 255); --chrome-4: oklch(90% 0.01 250);
+  --stk-ink: oklch(22% 0.03 262); --stk-red: oklch(58% 0.2 28); --stk-paper: oklch(97% 0.01 95);
+  --soap-warm: oklch(80% 0.14 52 / 0.55); --soap-warm-rim: oklch(93% 0.06 70 / 0.9); --soap-cool: oklch(78% 0.1 252 / 0.55); --soap-cool-rim: oklch(93% 0.04 240 / 0.9);
+  --soap-hi: oklch(98% 0.01 250 / 0.92); --soap-tint-a: oklch(72% 0.14 20 / 0.32); --soap-tint-b: oklch(80% 0.1 165 / 0.28); --soap-text: oklch(98% 0.005 250); --soap-shadow: oklch(10% 0.03 262 / 0.6);
+  --font-display: "Tektur", "Arial Narrow", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 28px; --radius-inner: 16px; --radius-pill: 999px;
+  --tracking-display: -0.015em;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 30%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--color-accent); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.04; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); max-width: 16ch; }
+h2 { font-size: var(--text-section); max-width: 22ch; }
+h3 { font-size: var(--text-title); max-width: 30ch; line-height: 1.12; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 62ch; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the field under the glass: two fixed blooms and the parties' own words */
+.field { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background:
+  radial-gradient(38% 34% at 18% 22%, var(--bloom-1), transparent 70%),
+  radial-gradient(36% 34% at 84% 70%, var(--bloom-2), transparent 70%), var(--color-paper); }
+.field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.wrap { position: relative; z-index: var(--z-raised); width: 100%; max-width: var(--container); margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.glass { background: var(--glass-fill); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); border: 1px solid var(--glass-edge); border-radius: var(--radius-card); box-shadow: inset 0 1px 0 var(--glass-spec), inset 0 -18px 40px -30px var(--glass-spec), 0 30px 60px -36px var(--glass-shade); min-width: 0; }
+
+/* top bar */
+.top { position: relative; z-index: var(--z-raised); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-lg); }
+.mark { white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: var(--tracking-display); text-decoration: none; }
+.top small { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* floating tab bar */
+.tabbar { position: fixed; z-index: var(--z-sticky-nav); left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-md)); translate: -50% 0; width: max-content; max-width: calc(100% - 2 * var(--space-md)); border-radius: var(--radius-pill); padding: var(--space-2xs); display: flex; gap: var(--space-3xs); overflow-x: auto; scrollbar-width: none; }
+.tabbar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.tabbar a:hover { color: var(--color-ink); background: var(--glass-fill-2); }
+.tabbar a:active { translate: 0 1px; }
+.tabbar a[aria-current="page"] { background: var(--color-ink); color: var(--color-paper); }
+.tabbar a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+main { position: relative; z-index: var(--z-raised); padding-bottom: 120px; }
+.tab { display: grid; gap: var(--section-gap); padding-top: var(--space-xl); }
+.sec { display: grid; gap: var(--space-xl); }
+.lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 46ch; }
+.note { font-size: var(--text-sm); color: var(--color-muted); max-width: 70ch; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }
+.split.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 96px; } .split, .split.flip, .three, .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 72px; --gap-columns: 16px; } }
+.pane { padding: var(--space-xl); }
+@media (max-width: 40rem) { .pane { padding: var(--space-lg); } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-xl); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; font-size: var(--text-md); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); box-shadow: inset 0 1px 0 var(--glass-spec); }
+.btn:hover { background: var(--color-focus); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1px solid var(--glass-edge); background: var(--glass-fill); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.chip:hover { background: var(--glass-fill-2); }
+.chip:active { transform: translateY(1px); }
+.chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.chip:disabled { opacity: 0.55; cursor: not-allowed; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; min-height: min(78dvh, 720px); }
+.hero .lead { margin-top: var(--space-lg); }
+.hero .btn { margin-top: var(--space-xl); }
+@media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+.chart { width: 100%; height: auto; }
+.chart text { fill: var(--color-muted); font-family: var(--font-body); font-size: 12px; }
+.chart .big { fill: var(--color-ink); font-size: 18px; font-weight: 600; }
+@media (max-width: 40rem) { .chart text { font-size: 22px; } .chart .big { font-size: 26px; } }
+.cap { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* heat table */
+.tablewrap { overflow-x: auto; }
+table.heat { width: 100%; min-width: 620px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+.heat th, .heat td { padding: var(--space-xs) var(--space-xs); text-align: right; border-bottom: 1px solid var(--color-rule); }
+.heat th:first-child, .heat td:first-child { text-align: left; }
+.heat tbody th, .heat thead th:first-child { position: sticky; left: 0; background: var(--color-paper-2); z-index: 1; }
+.heat thead th { color: var(--color-muted); font-weight: 400; }
+.cell { display: inline-block; min-width: 3.4em; padding: var(--space-3xs) var(--space-xs); border-radius: 8px; text-align: right; }
+.big-fact { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 7vw, 6.5rem); line-height: 1; letter-spacing: var(--tracking-display); color: var(--color-accent); }
+
+/* timeline */
+.waves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); counter-reset: w; }
+.waves li { padding: var(--space-lg); display: grid; gap: var(--space-xs); align-content: start; }
+.waves time { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-accent); }
+.waves p { font-size: var(--text-sm); color: var(--color-ink-2); }
+@media (max-width: 72rem) { .waves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .waves { grid-template-columns: minmax(0, 1fr); } }
+.recent { list-style: none; margin: 0; display: grid; gap: 0; }
+.recent li { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); gap: var(--gap-columns); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.recent li:last-child { border-bottom: 0; }
+.recent time { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-accent); line-height: 1.1; }
+.recent p { color: var(--color-ink-2); max-width: 70ch; }
+@media (max-width: 40rem) { .recent li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
+.verdict { display: inline-flex; width: max-content; font-size: var(--text-sm); font-weight: 600; padding: var(--space-3xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--glass-fill-2); color: var(--color-ink); }
+.verdict.hot { background: var(--color-accent); color: var(--color-accent-ink); }
+.expl { display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.expl p { font-size: var(--text-md); color: var(--color-ink-2); }
+
+/* effect bars */
+.bars { display: grid; gap: var(--space-xs); }
+.bar { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.5em; gap: var(--space-sm); align-items: center; font-size: var(--text-sm); }
+.track { position: relative; height: 14px; }
+.track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--color-rule); }
+.track.left::before { display: none; }
+.fill { position: absolute; top: 1px; height: 12px; border-radius: 6px; }
+.val { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+.ns { opacity: 0.45; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: var(--space-xs); vertical-align: -1px; }
+
+/* bubbles */
+.lab-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.wordfield { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-xs) var(--space-md); min-height: 260px; padding-block: var(--space-md); }
+.w { display: inline-block; position: relative; animation: wander var(--dur, 7s) var(--ease-in-out) var(--delay, 0s) infinite alternate; }
+.w span { display: inline-block; font-family: var(--font-display); font-weight: 700; line-height: 1; letter-spacing: var(--tracking-display); transition: transform 900ms cubic-bezier(0.25, 0.1, 0.25, 1), text-shadow 900ms cubic-bezier(0.25, 0.1, 0.25, 1); cursor: default; }
+.w:hover { z-index: 2; }
+.w:hover span { transform: scale(1.12); text-shadow: 0 0 10px color-mix(in oklab, currentColor 45%, transparent); }
+.wordfield.r span { color: var(--color-accent); }
+.wordfield.m span { color: var(--color-other); }
+.w.small span { opacity: 0.72; }
+.paused .w { animation-play-state: paused; }
+@keyframes wander { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 4px), var(--dy, -6px)); } }
+
+#words-agenda { margin-top: calc(var(--space-lg) - var(--section-gap)); gap: var(--space-lg); }
+#words-agenda h2 { font-size: var(--text-2xl); max-width: 30ch; }
+#words-agenda .split { align-items: end; }
+/* small multiples */
+.mini h3 { font-size: var(--text-lg); }
+
+/* quiz */
+.quiz { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: start; }
+@media (max-width: 60rem) { .quiz { grid-template-columns: minmax(0, 1fr); } }
+.q { display: grid; gap: var(--space-sm); padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.q:first-child { padding-top: 0; }
+.ql { font-weight: 600; }
+.range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; font-size: var(--text-sm); color: var(--color-muted); }
+input[type="range"] { width: 100%; accent-color: var(--color-accent); min-height: 44px; }
+input[type="range"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+select, input[type="number"] { min-height: 48px; padding: 0 var(--space-sm); border-radius: var(--radius-inner); border: 1px solid var(--glass-edge); background: var(--color-paper-2); color: var(--color-ink); }
+select:focus-visible, input[type="number"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+select:disabled, input:disabled { opacity: 0.55; cursor: not-allowed; }
+.result { position: sticky; top: var(--space-lg); padding: var(--space-xl); display: grid; gap: var(--space-md); }
+.pct { font-family: var(--font-display); font-size: clamp(4rem, 8vw, 6.5rem); line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.gauge { position: relative; height: 12px; border-radius: var(--radius-pill); background: var(--glass-fill-2); overflow: hidden; }
+.gauge i { position: absolute; inset: 0; background: var(--color-accent); border-radius: var(--radius-pill); transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
+.gauge b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--color-ink); }
+.why { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-2xs); color: var(--color-ink-2); }
+
+/* counter tab: paragraphs with figures */
+.story { display: grid; gap: var(--space-3xl); }
+.para { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; }
+.para:nth-child(even) > :first-child { order: 2; }
+.para p { font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); }
+.para p + p { margin-top: var(--space-md); }
+.para.solo { grid-template-columns: minmax(0, 1fr); }
+.para.solo p { max-width: 68ch; }
+@media (max-width: 60rem) { .para { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .para:nth-child(even) > :first-child { order: 0; } }
+.figure { padding: var(--space-xl); display: grid; gap: var(--space-md); }
+.stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.75rem); line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.stat span { font-size: var(--text-sm); color: var(--color-muted); }
+.stat.cool b { color: var(--color-other); }
+.pair { display: grid; gap: var(--space-xs); }
+.pair .bar { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 3.5em; }
+
+/* method */
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+ol.steps li { counter-increment: s; display: grid; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); color: var(--color-ink-2); }
+ol.steps li::before { content: counter(s); font-family: var(--font-display); font-size: var(--text-3xl); color: var(--color-accent); line-height: 1; }
+@media (max-width: 60rem) { ol.steps { grid-template-columns: minmax(0, 1fr); } }
+dl.data { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: var(--space-md) var(--gap-columns); margin: 0; }
+dl.data dt { font-weight: 600; }
+dl.data dd { margin: 0; color: var(--color-ink-2); max-width: 62ch; }
+@media (max-width: 40rem) { dl.data { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } dl.data dd { margin-bottom: var(--space-md); } }
+ul.src { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* stickers */
+.sticky-layer { position: relative; }
+.stk { position: absolute; z-index: var(--z-raised); pointer-events: none; filter: drop-shadow(0 10px 14px var(--glass-shade)); }
+.stk svg { width: 100%; height: auto; }
+@media (max-width: 60rem) { .stk.hide-sm { display: none; } .stk { scale: 0.7; transform-origin: top right; } }
+
+footer { position: relative; z-index: var(--z-raised); padding-block: var(--space-2xl) 140px; font-size: var(--text-sm); color: var(--color-muted); }
+footer .wrap { display: grid; gap: var(--space-xs); }
+.reveal { animation: rise var(--dur-long) var(--ease-out) both; }
+@keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } .w { animation: none; } }
+</style>
+
+<div class="field" aria-hidden="true" id="field"></div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#rise" aria-label="Right Turn, back to the first tab">Right Turn</a>
+  <small>KSE Sociology, autumn 2026</small>
+</div></header>
+
+<nav class="tabbar glass" aria-label="Tabs">
+  <a href="#rise">Rise</a><a href="#roots">History</a><a href="#voters">Voters</a><a href="#words">Words</a><a href="#quiz">Quiz</a><a href="#counter">Counter</a><a href="#method">Method</a>
+</nav>
+
+<main>
+<!-- 1 RISE -->
+<div class="tab" data-tab="rise">
+  <section class="wrap hero sticky-layer" id="rise-hero">
+    <div class="reveal">
+      <h1>One vote in five, and rising</h1>
+      <p class="lead">Their share of Western European votes tripled between 1999 and 2024.</p>
+      <a class="btn" href="#quiz">Take the quiz</a>
+    </div>
+    <figure class="glass pane" style="margin:0">
+      <svg class="chart" id="heroChart" viewBox="0 0 560 300" role="img" aria-label="Chart: average radical-right vote share in 13 Western European countries, 6.6 percent in 1999, 19.6 percent in 2024"></svg>
+      <figcaption class="cap">Average radical-right vote share, 13 Western European countries, by Chapel Hill Expert Survey wave.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap sec sticky-layer" id="rise-heat">
+    <div class="split">
+      <div class="sec" style="gap:var(--space-lg)">
+        <h2>Why France and Italy lead</h2>
+        <p>France has the oldest party of this kind. The Front National has run in every election since 1972, so when anger grew the brand was already there, and Marine Le Pen softened its image after 2011.</p>
+        <p>Italy’s old parties collapsed in a corruption scandal in the early 1990s, which let Lega and the post-fascist right into government early. In the 2010s Italy was the main landing point for boats crossing the Mediterranean while the euro crisis hit its economy hard.</p>
+      </div>
+      <div><div class="big-fact num">37.8%</div><p class="cap">Rassemblement National and allies, France, CHES 2024 wave</p></div>
+    </div>
+    <div class="glass pane tablewrap"><table class="heat" id="heat"></table><p class="cap">Radical-right vote share (%) in the national election before each survey wave. Greece and Germany show the trend can also fall back.</p></div>
+  </section>
+</div>
+
+<!-- 2 HISTORY -->
+<div class="tab" data-tab="roots">
+  <section class="wrap sec sticky-layer" id="roots-recent">
+    <div class="split">
+      <h2>Eight years of fast growth</h2>
+      <p>Most of the rise happened after 2017. In this period radical-right parties stopped being protest parties and started winning elections and joining governments.</p>
+    </div>
+    <ol class="recent glass pane" id="recent"></ol>
+  </section>
+  <section class="wrap sec sticky-layer" id="roots-why">
+    <h2>Three explanations, tested on our data</h2>
+    <div class="three">
+      <div class="expl"><span class="verdict hot">Strongest in our data</span><h3>Cultural backlash</h3><p>Fast change in who lives in a country and how people live leaves some voters feeling it is no longer theirs (Norris and Inglehart, 2019).</p></div>
+      <div class="expl"><span class="verdict hot">Clearly present</span><h3>Political distrust</h3><p>Voters who distrust politicians and feel unrepresented look for an outsider (Mudde, 2019).</p></div>
+      <div class="expl"><span class="verdict">Works indirectly</span><h3>Economic insecurity</h3><p>Workers and regions left behind by globalisation (Kriesi and colleagues, 2008). Personal income adds little once attitudes are known.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- 3 VOTERS -->
+<div class="tab" data-tab="voters">
+  <section class="wrap sec sticky-layer" id="voters-main">
+    <div class="split">
+      <h2>Views on immigration divide voters most</h2>
+      <p>How much the chance of a radical-right vote (Europe) or a Trump vote (USA) changes when one answer moves from typically low to typically high, all else equal. Faded bars are not statistically significant.</p>
+    </div>
+    <div class="two">
+      <div class="glass pane sec" style="gap:var(--space-lg)"><div><h3>Europe</h3><p class="cap" id="euN"></p></div><div class="bars" id="euBars"></div></div>
+      <div class="glass pane sec" style="gap:var(--space-lg)"><div><h3>United States</h3><p class="cap" id="usN"></p></div><div class="bars" id="usBars"></div></div>
+    </div>
+  </section>
+  <section class="wrap sec sticky-layer" id="voters-find">
+    <div class="three">
+      <div class="expl"><h3>Immigration first</h3><p>In Europe a mildly negative view of immigration adds <b class="num" id="kImm"></b> points. In the US, wanting a border wall predicts a Trump vote best.</p></div>
+      <div class="expl"><h3>Distrust over poverty</h3><p>Low trust and low satisfaction with democracy matter. Struggling on one’s income adds almost nothing once views are known.</p></div>
+      <div class="expl"><h3>Degree, gender, age</h3><p>No degree and being a man raise the odds. <b class="num" id="kCol"></b> of Trump voters hold a degree against <b class="num" id="kCol2"></b> of Harris voters.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- 4 WORDS -->
+<div class="tab" data-tab="words">
+  <section class="wrap sec sticky-layer" id="words-bubbles">
+    <div class="lab-head">
+      <h2>The words they choose</h2>
+      <button class="chip" type="button" id="pause" aria-pressed="false">Pause the words</button>
+    </div>
+    <div class="chips" role="tablist" aria-label="Country or source" id="wordTabs"></div>
+    <div class="two">
+      <div class="glass pane sec" style="gap:var(--space-md)"><h3 id="rrHead"></h3><div class="wordfield r" id="cloudR"></div></div>
+      <div class="glass pane sec" style="gap:var(--space-md)"><h3 id="msHead"></h3><div class="wordfield m" id="cloudM"></div></div>
+    </div>
+    <p class="note" id="wordSrc"></p>
+  </section>
+  <section class="wrap sec sticky-layer" id="words-agenda">
+    <div class="split">
+      <h2 id="agTitle"></h2>
+      <p id="agText"></p>
+    </div>
+    <div class="legend" id="agLegend"><span><i class="sw" style="background:var(--color-accent)"></i>Radical right</span><span><i class="sw" style="background:var(--color-other)"></i>All other parties</span></div>
+    <div id="mig"></div>
+    <div class="glass pane sec" id="agFR" style="gap:var(--space-md)"><h3>Share of manifesto sentences by topic</h3><div class="bars" id="frTopics"></div></div>
+    <div class="glass pane sec" id="agUS" style="gap:var(--space-md)"><h3>Migration words per 10,000 words</h3><div class="bars" id="usMig"></div></div>
+  </section>
+</div>
+
+<!-- 5 QUIZ -->
+<div class="tab" data-tab="quiz">
+  <section class="wrap sec sticky-layer" id="quiz-main">
+    <div class="split">
+      <h2>How close is your profile?</h2>
+      <p>The same questions real survey respondents answered. The result shows how similar your answers are to radical-right or Trump voters. It does not judge you, and nothing is saved.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Region"><button class="chip" type="button" id="rEU" aria-pressed="true">Europe</button><button class="chip" type="button" id="rUS" aria-pressed="false">United States</button></div>
+    <div class="quiz">
+      <div id="qs"></div>
+      <aside class="glass result" aria-live="polite">
+        <h3 id="resTitle"></h3>
+        <div class="pct" id="resP">0%</div>
+        <div class="gauge"><i id="gFill"></i><b id="gBase"></b></div>
+        <p class="cap" id="resBase"></p>
+        <div><b>Raises your estimate</b><ul class="why" id="up"></ul></div>
+        <div><b>Lowers it</b><ul class="why" id="down"></ul></div>
+        <button class="chip" type="button" id="reset">Start from an average voter</button>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- 6 COUNTER -->
+<div class="tab" data-tab="counter">
+  <section class="wrap sec sticky-layer" id="counter-main">
+    <h2>How the fear is built, and how to see through it</h2>
+    <div class="story">
+      <article class="para">
+        <div><p>Most people think there are far more immigrants around them than there really are. Asked to guess, Americans said almost one person in three is an immigrant. The real number is about one in ten. Swedes guessed 27%, when the real share was 18%.</p><p>When a problem feels three times bigger than it is, it becomes easy to sell a big, angry solution to it.</p><p class="cap">Alesina, Miano and Stantcheva, <a href="https://stantcheva.scholars.harvard.edu/resource/voxeu">VoxEU summary</a>.</p></div>
+        <div class="glass figure"><h3>Guessed versus real share of immigrants</h3><div class="pair" id="perc"></div></div>
+      </article>
+      <article class="para">
+        <div><p>The most extreme version of this fear has a name: the “Great Replacement”. Invented by French writer Renaud Camus, it claims that elites are replacing native Europeans with migrants on purpose. There is no such plan and no evidence for one.</p><p>Still, the idea travelled from fringe forums to election posters. The man who killed 51 people in Christchurch in 2019 named his manifesto after it.</p><p class="cap">Institute for Strategic Dialogue, <a href="https://www.isdglobal.org/explainers/the-great-replacement/">explainer</a>.</p></div>
+        <div class="glass figure"><h3>Words that carry the fear, from our data</h3><div class="chips" id="threatWords"></div></div>
+      </article>
+      <article class="para">
+        <div><p>The good news: a trick works less well once you have seen how it is done. When Ukrainian refugees arrived in Poland, Czechia and Slovakia in 2022, short videos warned viewers about posts that scare people or blame refugees for every problem.</p><p>People who saw them got better at recognising these tricks, most of all in Poland, where most refugees arrived. It works like a vaccine: a small, harmless dose prepares you for the real thing.</p><p class="cap">Jigsaw, <a href="https://medium.com/jigsaw/defanging-disinformations-threat-to-ukrainian-refugees-b164dbbc1c60">campaign report</a>.</p></div>
+        <div class="glass figure"><div class="stat-row"><div class="stat"><b class="num">38M</b><span>views in three countries</span></div><div class="stat"><b class="num">+8</b><span>points better at spotting tricks, best result</span></div></div></div>
+      </article>
+      <article class="para">
+        <div><p>Copying the radical right does not help. When mainstream parties start to sound like them, they do not win those voters back. The topic just grows, and it is the radical right that owns it.</p><p>What our data points to instead is trust. People who believe politicians are honest and that democracy works for them are much less likely to vote radical right.</p><p class="cap">Krause, Cohen and Abou-Chadi, <a href="https://www.cambridge.org/core/journals/political-science-research-and-methods/article/does-accommodation-work-mainstream-party-strategies-and-the-success-of-radical-right-parties/5C3476FCD26B188C7399ADD920D71770">Political Science Research and Methods, 2023</a>.</p></div>
+        <div class="glass figure"><h3>Before you share, check for</h3><div class="chips"><span class="chip">one group blamed for everything</span><span class="chip">a false either-or</span><span class="chip">“so-called” experts</span><span class="chip">invasion language</span><span class="chip">a number with no source</span></div></div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- 7 METHOD -->
+<div class="tab" data-tab="method">
+  <section class="wrap sec sticky-layer" id="method-quiz">
+    <h2>How we built the quiz</h2>
+    <ol class="steps">
+      <li><h3>Real survey questions</h3><p>Every question is copied from the European Social Survey or the American National Election Studies, with the same answer scale.</p></li>
+      <li><h3>A model of real voters</h3><p>Weighted logistic regression on 15,195 European and 3,368 American voters. It ranks voters correctly 85% and 95% of the time.</p></li>
+      <li><h3>Your answers, scored</h3><p>Answers are multiplied by the model’s weights and turned into a percentage, compared with an average respondent, in your browser only.</p></li>
+    </ol>
+  </section>
+  <section class="wrap sec sticky-layer" id="method-data">
+    <h2>Data and limits</h2>
+    <dl class="data">
+      <dt>Europe survey</dt><dd>ESS Round 11 (2023 and 2024), 14 countries, voters who named a party. Radical right defined by the 2024 Chapel Hill Expert Survey.</dd>
+      <dt>US survey</dt><dd>ANES 2024, Harris and Trump voters, post-election weight. Party identity left out on purpose.</dd>
+      <dt>Words</dt><dd>Machine-translated ParlSpeech V2, French manifestos 2017 to 2024, US convention speeches, inaugurals and 2024 platforms. Weighted log-odds with an informative prior.</dd>
+      <dt>Limits</dt><dd>Surveys show association, not cause. People under-report radical-right votes. Speech data ends in 2018. The US text sample is small.</dd>
+    </dl>
+    <ul class="src">
+      <li>European Social Survey ERIC, ESS Round 11, edition 4.2</li>
+      <li>American National Election Studies, ANES 2024 Time Series</li>
+      <li>Rovny, Polk, Bakker and colleagues, Chapel Hill Expert Survey 2024 and trend file</li>
+      <li>Jabůrek, Černý, Rauh and Schwalbach, Machine-translated ParlSpeech V2, Harvard Dataverse</li>
+      <li>French Manifesto Corpus, GitHub malojan/french_manifestos</li>
+      <li>Monroe, Colaresi and Quinn, Fightin’ Words, Political Analysis 2008</li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p>Right Turn is a student group project for the KSE sociology course, built with AI assistance and documented in the group’s AI-use log.</p>
+  <p>No photographs are used; every figure comes from the sources in the Method tab.</p>
+</div></footer>
+
+<script>
+const D = {"words": {"DE": {"label": "Germany", "rr": "AfD", "ot": "other Bundestag parties", "src": "Bundestag speeches, 2017 and 2018, machine-translated into English", "n": {"rr": 1495, "other": 12331}, "rrw": [["german", 21.6], ["migrants", 19.8], ["ideology", 15.2], ["citizens", 14.2], ["migration", 13.4], ["germans", 13.2], ["asylum", 13.1], ["taxpayer", 12.3], ["micrograms", 12.3], ["germany", 12.2], ["ideological", 11.8], ["mass", 11.0], ["ecb", 10.9], ["immigration", 10.8], ["seekers", 10.8], ["euro", 10.7], ["temperature", 10.6], ["trillion", 10.4], ["socialist", 10.4], ["brussels", 10.4], ["islam", 10.3], ["so-called", 10.3], ["left-wing", 10.2], ["rejected", 10.1], ["gender", 9.7], ["islamic", 9.6], ["chancellor", 9.6], ["costs", 9.6]], "otw": [["coalition", -14.1], ["work", -11.9], ["agreement", -10.6], ["training", -9.5], ["support", -9.3], ["protection", -9.2], ["union", -8.9], ["future", -8.8], ["continue", -8.6], ["european", -8.4], ["deal", -8.3], ["legislative", -8.3], ["law", -8.3], ["opportunities", -7.9], ["challenges", -7.9], ["parliamentary", -7.8], ["care", -7.7], ["data", -7.5], ["cooperation", -7.4], ["discussions", -7.4], ["forward", -7.2], ["young", -7.2], ["people", -7.1], ["better", -7.1], ["responsibility", -7.0], ["step", -7.0], ["housing", -6.9], ["working", -6.8]]}, "SE": {"label": "Sweden", "rr": "Sweden Democrats", "ot": "other Riksdag parties", "src": "Riksdag speeches, 2014 to 2018, machine-translated", "n": {"rr": 4908, "other": 57510}, "rrw": [["swedish", 59.9], ["immigration", 51.7], ["defence", 27.8], ["citizenship", 25.5], ["terrorists", 23.3], ["cultural", 23.2], ["heritage", 22.5], ["power", 21.8], ["begging", 21.3], ["migration", 21.2], ["integration", 20.2], ["immigrants", 19.5], ["terrorist", 19.3], ["supranational", 18.8], ["defense", 17.5], ["penalty", 16.9], ["irresponsible", 16.3], ["voters", 15.9], ["nordic", 15.6], ["foreigners", 15.4], ["citizens", 15.4], ["brigades", 15.4], ["opinion", 14.9], ["mass", 14.8], ["expelled", 14.6], ["conscience", 14.5], ["expulsion", 14.4], ["islamic", 14.4]], "otw": [["work", -32.3], ["transport", -18.8], ["jobs", -18.8], ["climate", -18.8], ["education", -18.1], ["discussion", -16.2], ["challenges", -15.7], ["working", -15.6], ["young", -15.1], ["county", -14.7], ["municipalities", -14.7], ["job", -14.1], ["labour", -13.9], ["market", -13.8], ["strategy", -13.6], ["investigation", -13.6], ["environmental", -13.0], ["school", -13.0], ["knowledge", -12.8], ["development", -12.6], ["bourgeois", -12.3], ["companies", -12.2], ["dialogue", -12.2], ["employment", -12.1], ["unemployment", -12.0], ["broad", -12.0], ["economy", -11.7], ["develop", -11.4]]}, "DK": {"label": "Denmark", "rr": "Danish People's Party", "ot": "other Folketing parties", "src": "Folketing speeches, 2014 to 2018, machine-translated", "n": {"rr": 15313, "other": 95509}, "rrw": [["danish", 66.8], ["border", 35.0], ["immigration", 33.8], ["controls", 31.3], ["citizenship", 27.1], ["muslim", 24.9], ["asylum", 21.6], ["islamic", 20.3], ["british", 19.2], ["non-western", 19.0], ["mosques", 18.5], ["conventions", 18.2], ["police", 18.1], ["islam", 17.8], ["european", 17.0], ["union", 17.0], ["immigrants", 16.9], ["denmark", 16.2], ["eastern", 16.1], ["danes", 15.4], ["officers", 15.0], ["britain", 14.8], ["foreigners", 14.4], ["mosque", 14.3], ["sharia", 14.2], ["nation", 13.2]], "otw": [["tax", -22.0], ["left", -20.0], ["research", -17.5], ["climate", -17.0], ["green", -15.9], ["sector", -15.1], ["liberal", -15.0], ["education", -15.0], ["transport", -14.3], ["growth", -14.2], ["alliance", -13.5], ["create", -13.4], ["community", -12.9], ["framework", -12.3], ["investment", -12.3], ["development", -12.2], ["companies", -12.2], ["economic", -12.0], ["concrete", -12.0], ["broad", -11.8], ["overall", -11.8], ["employment", -11.5], ["balance", -11.5], ["poverty", -11.2], ["conservative", -11.1], ["reform", -11.0], ["housing", -10.9], ["public", -10.8]]}, "CZ": {"label": "Czechia", "rr": "Dawn and SPR-RSČ", "ot": "other parties", "src": "Chamber of Deputies speeches, 2013 to 2015, machine-translated", "n": {"rr": 1256, "other": 21962}, "rrw": [["energy", 36.1], ["movement", 27.3], ["citizens", 27.0], ["immigrants", 20.4], ["regulatory", 20.3], ["electricity", 20.1], ["referendum", 18.7], ["direct", 16.6], ["border", 15.8], ["executors", 14.5], ["illegal", 14.5], ["islam", 13.7], ["housing", 13.4], ["plants", 13.2], ["solar", 12.8], ["territoriality", 12.7], ["gas", 12.5], ["prices", 11.4], ["politicians", 11.2]], "otw": [["health", -10.1], ["insurance", -9.7], ["education", -7.8], ["municipalities", -7.5], ["public", -7.4], ["development", -6.9], ["agriculture", -6.8], ["international", -6.7], ["fund", -6.7], ["regional", -6.6], ["constitutional", -6.5], ["project", -6.5], ["agricultural", -6.3], ["finance", -6.3], ["transport", -6.3], ["european", -6.2], ["czech", -5.9], ["individual", -5.8], ["hey", -5.7], ["budgetary", -5.7], ["environment", -5.7], ["court", -5.7], ["pavel", -5.6], ["kov", -5.4], ["regions", -5.3], ["cooperation", -5.2], ["administrative", -5.2]]}, "FR": {"label": "France", "rr": "RN, FN and Reconquête", "ot": "all other parties", "src": "Election manifestos, 2017 to 2024, translated from French", "n": null, "rrw": [["immigration", 9.8], ["foreigners", 8.6], ["nations", 8.2], ["wish", 8.1], ["civilisation", 7.5], ["excellence", 7.4], ["transmission", 7.3], ["families", 7.3], ["heritage", 7.1], ["the state", 6.9], ["Brussels", 6.6], ["ideology", 6.4], ["euros", 6.3], ["unfair competition", 6.3], ["purchasing power", 6.2], ["preserve", 6.1], ["the people", 6.1], ["abolish", 6.0], ["nuclear", 5.9], ["offenders", 5.8], ["identity", 5.6], ["migratory", 5.5], ["I will put in place", 5.4], ["assimilation", 5.4], ["prosperity", 5.4], ["I want", 5.4], ["compatriots", 5.3], ["remake", 5.3], ["raise pensions", 5.3], ["nation", 5.2]], "otw": [["ecological", -6.8], ["rights", -6.5], ["work", -5.0], ["transition", -4.8], ["climate", -4.5], ["public services", -4.5], ["development", -4.4], ["equality", -4.4], ["republic", -4.1], ["guarantee", -4.1], ["we want", -4.1], ["training", -4.0], ["autonomy", -3.9], ["women", -3.9], ["workers", -3.8], ["right", -3.7], ["citizens", -3.7], ["biodiversity", -3.6], ["build", -3.6], ["services", -3.5], ["social", -3.5], ["territories", -3.5], ["water", -3.4]]}, "US": {"label": "USA speeches", "rr": "Trump", "ot": "Biden and Harris", "src": "Trump: convention speeches 2016 and 2024, inaugurals 2017 and 2025. Democrats: Biden 2020, Harris 2024", "n": null, "rrw": [["country", 3.4], ["citizens", 2.3], ["stop", 2.2], ["trade", 2.1], ["thousands", 2.1], ["right", 2.0], ["beautiful", 2.0], ["money", 2.0], ["bring", 1.9], ["countries", 1.9], ["cities", 1.8], ["illegal", 1.8], ["inflation", 1.8], ["wonderful", 1.7], ["invasion", 1.7], ["energy", 1.6], ["state", 1.6], ["spent", 1.6], ["millions", 1.5], ["borders", 1.5], ["wars", 1.5], ["opponent", 1.5], ["horrible", 1.5], ["crime", 1.5], ["dollars", 1.5], ["terrorism", 1.5]], "otw": [["security", -3.6], ["opportunity", -3.5], ["mother", -3.4], ["light", -3.3], ["care", -3.2], ["rights", -3.0], ["freedom", -3.0], ["women", -3.0], ["moment", -2.8], ["hope", -2.6], ["dignity", -2.6], ["sacred", -2.5], ["path", -2.5], ["ready", -2.5], ["promise", -2.1], ["family", -2.0], ["million", -2.0], ["create", -2.0], ["election", -1.9], ["purpose", -1.7], ["winning", -1.7], ["finally", -1.7], ["fight", -1.7], ["economy", -1.6], ["young", -1.6], ["stand", -1.6], ["protect", -1.6], ["social", -1.5]]}, "USP": {"label": "USA platforms", "rr": "GOP platform 2024", "ot": "Democratic platform 2024", "src": "Republican and Democratic platforms, 2024", "n": null, "rrw": [["american", 9.1], ["restore", 7.5], ["illegal", 5.9], ["stop", 5.3], ["common", 5.1], ["inflation", 5.1], ["peace", 4.7], ["bring", 4.7], ["education", 4.6], ["foreign", 4.5], ["regulations", 4.5], ["borders", 4.3], ["trade", 4.2], ["strength", 4.1], ["manufacturing", 3.8], ["defend", 3.8], ["country", 3.7], ["protect", 3.7], ["schools", 3.7], ["invasion", 3.6], ["sense", 3.6], ["healthcare", 3.5], ["return", 3.5], ["industrial", 3.4], ["production", 3.4], ["future", 3.4], ["defense", 3.3], ["stability", 3.3]], "otw": [["health", -3.7], ["communities", -2.6], ["million", -2.5], ["climate", -2.5], ["continue", -2.3], ["care", -2.2], ["working", -2.1], ["work", -2.0], ["clean", -2.0], ["americans", -2.0], ["allies", -1.9], ["billion", -1.9], ["investing", -1.9], ["action", -1.9], ["mental", -1.8], ["community", -1.8], ["investments", -1.8], ["disabilities", -1.7], ["pay", -1.7], ["lgbtqi", -1.7], ["public", -1.7], ["women", -1.6], ["small", -1.6], ["tribal", -1.6], ["help", -1.6], ["gun", -1.6], ["businesses", -1.6], ["nearly", -1.6]]}}, "mig": {"Denmark": {"2005": [0.09467455621301775, 0.050989383442157206], "2006": [0.08705575480925987, 0.052491266776981065], "2007": [0.10674389739346297, 0.06033581401070177], "2008": [0.09556527170518427, 0.04006677796327212], "2009": [0.09082094376212023, 0.029264916703742153], "2010": [0.05464975845410628, 0.019027237354085604], "2011": [0.09058864998237574, 0.032386485904884875], "2012": [0.07759347764970481, 0.025157568635829505], "2013": [0.08668076109936575, 0.031959821938134916], "2014": [0.1360772784544309, 0.06711762001707493], "2015": [0.13721413721413722, 0.0856876405727138], "2016": [0.19124544033350704, 0.09503749262785408], "2017": [0.13724373576309795, 0.06639023925269279], "2018": [0.14888259364180045, 0.0797323025442797]}, "Sweden": {"2005": [null, 0.07189862783534023], "2006": [null, 0.06750536974532065], "2007": [null, 0.06206148743462176], "2008": [null, 0.06170268159333507], "2009": [null, 0.05183567847323306], "2010": [0.5133333333333333, 0.06623759721104854], "2011": [0.36597110754414125, 0.07442552795608894], "2012": [0.29902642559109877, 0.05919642857142857], "2013": [0.33653846153846156, 0.06488272749254453], "2014": [0.3228602383531961, 0.06554708251220975], "2015": [0.2997032640949555, 0.11026379270095713], "2016": [0.2746268656716418, 0.1355486492947645], "2017": [0.24675324675324675, 0.10016349711728767], "2018": [0.1962809917355372, 0.08323882966659106]}, "Germany": {"2005": [null, 0.06976134277471807], "2006": [null, 0.06672584701878977], "2007": [null, 0.07988632775497316], "2008": [null, 0.06460834762721555], "2009": [null, 0.0667631626560521], "2010": [null, 0.05746850629874025], "2011": [null, 0.07935955447267665], "2012": [null, 0.06727339810601402], "2013": [null, 0.07468662952646239], "2014": [null, 0.11671881376683445], "2015": [null, 0.20402095426872432], "2016": [null, 0.19024240564590364], "2017": [0.26804123711340205, 0.14857563850687622], "2018": [0.27467811158798283, 0.1491706017677685]}}, "ches": {"years": [1999, 2002, 2006, 2010, 2014, 2019, 2024], "avg": [6.6, 5.6, 5.9, 7.1, 9.1, 12.4, 19.6], "rows": {"Austria": [26.9, 10.0, 15.1, 28.2, 24.0, 16.2, 28.8], "France": [17.3, 11.1, 12.3, 5.9, 13.8, 14.4, 37.8], "Italy": [16.6, 12.0, 12.3, 0.0, 2.0, 21.7, 34.8], "Netherlands": [0.0, 17.0, 5.9, 15.5, 10.1, 14.9, 25.7], "Sweden": [0.0, null, null, 5.7, 12.9, 17.5, 20.5], "Finland": [null, null, 1.6, 4.1, 19.1, 17.5, 20.1], "Portugal": [null, null, null, null, null, null, 18.1], "Denmark": [9.8, 12.4, 13.2, 13.9, 12.2, 11.1, 14.4], "United Kingdom": [0.3, null, 2.2, 5.0, 3.1, 2.1, 14.3], "Belgium": [11.4, 9.9, 11.6, 8.3, 3.7, 12.0, 13.8], "Spain": [null, null, null, null, null, 15.1, 12.4], "Germany": [3.0, null, null, null, 1.3, 12.6, 10.3], "Greece": [null, null, 2.2, 5.6, 16.0, 6.6, 4.4]}}, "frimm": {"EELV": {"2019": 0.013, "2022": 0.016, "2024": 0.009}, "ENS": {"2024": 0.033}, "FN": {"2017": 0.055}, "FP": {"2024": 0.047}, "LFI": {"2017": 0.016, "2019": 0.034, "2022": 0.012, "2024": 0.038}, "LO": {"2022": 0.024}, "LR": {"2017": 0.041, "2019": 0.07, "2022": 0.041, "2024": 0.068}, "LREM": {"2017": 0.02}, "PCF": {"2019": 0.017, "2022": 0.011, "2024": 0.018}, "PS": {"2017": 0.013, "2019": 0.069, "2022": 0.021, "2024": 0.014}, "REC": {"2022": 0.069, "2024": 0.11}, "REN": {"2019": 0.048, "2022": 0.032, "2024": 0.04}, "RN": {"2019": 0.095, "2022": 0.052, "2024": 0.071}}, "topics": {"Mainstream (PS, LR, Renaissance, Greens…)": {"Macroeconomics": 0.088, "Environment": 0.078, "Social Welfare": 0.057, "Law and Crime": 0.041, "Defense": 0.038, "Civil Rights": 0.036, "Immigration": 0.034}, "Radical left (LFI, PCF, LO)": {"Macroeconomics": 0.112, "Environment": 0.065, "Civil Rights": 0.051, "Social Welfare": 0.047, "Defense": 0.035, "Law and Crime": 0.033, "Immigration": 0.02}, "Radical right (RN/FN, Reconquête)": {"Macroeconomics": 0.09, "Immigration": 0.071, "Social Welfare": 0.065, "Law and Crime": 0.059, "Defense": 0.045, "Civil Rights": 0.031, "Environment": 0.02}}, "eu_eff": [["Negative view of immigration", 9.5, true], ["University degree", -3.6, true], ["Opposes income redistribution", 3.5, true], ["Older age", -3.1, true], ["Satisfied with democracy", -2.9, true], ["Trust in politicians", -1.6, true], ["Woman", -1.6, true], ["Lives in countryside", 1.3, false], ["Religiosity", 0.6, false], ["Opposes gay rights", 0.4, false], ["Satisfied with economy", 0.4, false], ["Struggles on current income", 0.2, false], ["Born in the country", -0.2, false]], "us_eff": [["Favours a border wall", 52.8, true], ["Thinks the economy got worse", 33.7, true], ["Woman", -7.1, true], ["Attends church more often", 5.8, true], ["Rural / small-town identity", 4.6, true], ["Distrusts federal government", 2.6, true], ["Older age", -2.5, false], ["Thinks most officials are corrupt", 2.0, false], ["Wants less immigration", 1.6, true], ["University degree", -0.8, false], ["Higher household income", -0.6, false]], "eu_desc": {"Negative view of immigration": [6.46, 3.91], "Trust in politicians": [3.35, 4.18], "Satisfied with democracy": [4.26, 5.36], "Satisfied with economy": [3.8, 4.42], "Opposes gay rights": [1.83, 1.49], "Opposes income redistribution": [2.31, 2.12], "Older age": [53.35, 53.25], "Woman": [0.42, 0.5], "University degree": [0.14, 0.33], "Struggles on current income": [1.8, 1.64], "Lives in countryside": [0.51, 0.37], "Religiosity": [4.55, 3.99], "Born in the country": [0.97, 0.94]}, "us_desc": {"Wants less immigration": [3.83, 3.01], "Favours a border wall": [0.9, 0.27], "Distrusts federal government": [3.81, 3.24], "Thinks most officials are corrupt": [3.28, 2.83], "Thinks the economy got worse": [4.52, 2.86], "University degree": [0.27, 0.49], "Older age": [51.17, 50.24], "Woman": [0.45, 0.56], "Rural / small-town identity": [0.58, 0.29], "Higher household income": [19.62, 21.15], "Attends church more often": [2.66, 1.99]}, "eu_model": {"coef": {"const": 0.3514937339568765, "imbgeco_": -0.12583488772191517, "imueclt_": -0.19803907786532865, "imwbcnt_": -0.18624620664276942, "trstplt_": -0.04715758842759223, "stfdem": -0.10523326263257615, "redistr": 0.2628507815060381, "age": -0.014699286859046456, "female": -0.1926515896063732, "tertiary": -0.5540770040006245, "hard_income": 0.03728578858023051, "rural": 0.21909140815429481, "cntry_AT": 1.2446041879160408, "cntry_BE": 0.4294060236501888, "cntry_CH": 2.6461339907761596, "cntry_ES": 0.30517711173123196, "cntry_FI": 2.334046190333708, "cntry_FR": 1.405935212138858, "cntry_GB": -1.919343768602671, "cntry_GR": -0.5201913877189285, "cntry_IT": 2.3352364283748925, "cntry_NL": 0.8297896134751636, "cntry_NO": 1.1500356935132758, "cntry_PT": 0.43857770045625916, "cntry_SE": 1.5172933902160353}, "share": {"AT": 0.1485808702557232, "BE": 0.08135494112022573, "CH": 0.2154076478844883, "DE": 0.06265480174659399, "ES": 0.06655633007286749, "FI": 0.16778729946497203, "FR": 0.19648062391010737, "GB": 0.007949971472503446, "GR": 0.059260283362815566, "IT": 0.3485745130827818, "NL": 0.08043952517437362, "NO": 0.07709744018132195, "PT": 0.07827761616515126, "SE": 0.1125451513004521}, "n": 15195, "auc": 0.853, "means": {"imbgeco_": 5.8900284342717155, "imueclt_": 5.9885377816348715, "imwbcnt_": 5.421222274033572, "trstplt_": 3.7437406086014353, "stfdem": 5.204449566544599, "redistr": 2.14424488775991, "age": 53.31597778405246, "female": 0.4919361395632138, "tertiary": 0.3043750284732861, "hard_income": 1.6740966166750826, "rural": 0.38333942743327176}}, "us_model": {"coef": {"const": -7.430099850554887, "imm_level": 0.17141765893201624, "wall": 3.720392534372966, "distrust_gov": 0.2737322244951779, "corrupt": 0.10646292646210889, "econ_worse": 0.8887254351136173, "college": -0.09123521084748504, "age": -0.009696876361973228, "female": -0.7741168710681084, "rural": 0.48906577824658454, "income": -0.006220619088604962, "church": 0.20513635470029717}, "n": 3368, "auc": 0.951, "share": 0.44726108966204325, "means": {"imm_level": 3.375793286289678, "wall": 0.5524197912178817, "distrust_gov": 3.4970146760403154, "corrupt": 3.028353425964458, "econ_worse": 3.6064068751856935, "college": 0.3945513808640568, "age": 50.655893447932336, "female": 0.5094421666118789, "rural": 0.41645227886417757, "income": 20.467295920431173, "church": 2.2904784338770408}}, "eu_n": 14661, "country_share": {"AT": {"n": 1307.0, "rr_share_w": 0.147}, "BE": {"n": 934.0, "rr_share_w": 0.084}, "CH": {"n": 576.0, "rr_share_w": 0.214}, "DE": {"n": 1556.0, "rr_share_w": 0.064}, "ES": {"n": 1011.0, "rr_share_w": 0.067}, "FI": {"n": 1128.0, "rr_share_w": 0.169}, "FR": {"n": 797.0, "rr_share_w": 0.194}, "GB": {"n": 849.0, "rr_share_w": 0.009}, "GR": {"n": 1628.0, "rr_share_w": 0.057}, "IT": {"n": 1108.0, "rr_share_w": 0.351}, "NL": {"n": 1144.0, "rr_share_w": 0.079}, "NO": {"n": 989.0, "rr_share_w": 0.074}, "PT": {"n": 631.0, "rr_share_w": 0.079}, "SE": {"n": 1003.0, "rr_share_w": 0.113}}};
+const USMIG = {"Trump_2016.txt": 55.0, "Trump_2024.txt": 32.5, "trump_i_2017.txt": 27.8, "trump_i_2025.txt": 21.3, "biden_2020.txt": 6.6, "Kamala_2024.txt": 23.9, "Untitled.txt": 112.8, "RP_2016.txt": 16.0, "DEM_platform_2024.txt": 32.6};
+const $ = (s) => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+/* field of words under the glass */
+(function () {
+  const words = [].concat(D.words.DE.rrw, D.words.DK.rrw, D.words.SE.rrw, D.words.US.rrw).map((w) => w[0]);
+  const f = $('#field'), cv = document.createElement('canvas'); f.appendChild(cv);
+  const css = getComputedStyle(document.documentElement);
+  function draw() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    const fs = Math.max(40, Math.min(96, W * 0.06)); g.font = `700 ${fs}px ${css.getPropertyValue('--font-display')}`; g.textBaseline = 'top';
+    const cols = [css.getPropertyValue('--field-word'), css.getPropertyValue('--field-word-2')];
+    for (let i = 0; i * fs * 1.15 < H; i++) { g.fillStyle = cols[i % 2]; const row = words.slice((i * 7) % words.length).concat(words).slice(0, 14).join('   '); g.fillText(row, -((i * 173) % 400), i * fs * 1.15 + 8); }
+  }
+  draw(); if (document.fonts) document.fonts.ready.then(draw);
+  let ft; window.addEventListener('resize', () => { clearTimeout(ft); ft = setTimeout(draw, 200); });
+})();
+
+/* hero chart */
+(function () {
+  const s = $('#heroChart'), W = 560, H = 300, L = 46, R = 20, T = 24, B = 34, ys = D.ches.years, v = D.ches.avg;
+  const x = (y) => L + (y - 1999) / 25 * (W - L - R), y = (p) => T + (1 - p / 25) * (H - T - B);
+  [0, 5, 10, 15, 20, 25].forEach((t) => { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: 'var(--color-rule)' }, s); el('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end' }, s).textContent = t + '%'; });
+  ys.forEach((yr) => { el('text', { x: x(yr), y: H - 10, 'text-anchor': 'middle' }, s).textContent = yr; });
+  const pts = ys.map((yr, i) => x(yr) + ',' + y(v[i])).join(' ');
+  el('polygon', { points: x(1999) + ',' + y(0) + ' ' + pts + ' ' + x(2024) + ',' + y(0), fill: 'var(--bloom-1)' }, s);
+  el('polyline', { points: pts, fill: 'none', stroke: 'var(--color-accent)', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, s);
+  ys.forEach((yr, i) => el('circle', { cx: x(yr), cy: y(v[i]), r: i === ys.length - 1 ? 6 : 4, fill: 'var(--color-accent)' }, s));
+  el('text', { x: x(2024) - 10, y: y(v[6]) - 12, 'text-anchor': 'end', class: 'big' }, s).textContent = v[6] + '%';
+  el('text', { x: x(1999) + 8, y: y(v[0]) - 12, class: 'big' }, s).textContent = v[0] + '%';
+})();
+
+/* heat table */
+(function () {
+  const ys = D.ches.years; let h = '<thead><tr><th scope="col">Country</th>' + ys.map((y) => `<th scope="col">${y}</th>`).join('') + '</tr></thead><tbody>';
+  Object.entries(D.ches.rows).sort((a, b) => (b[1][6] || 0) - (a[1][6] || 0)).forEach(([c, vals]) => {
+    h += `<tr><th scope="row" style="font-weight:400">${c}</th>` + vals.map((v) => {
+      if (v === null) return '<td><span class="cell" style="color:var(--color-muted)">none</span></td>';
+      const bin = v >= 20 ? 3 : v >= 12 ? 2 : v >= 5 ? 1 : 0, bg = ['transparent', 'color-mix(in oklab, var(--color-accent) 22%, transparent)', 'color-mix(in oklab, var(--color-accent) 36%, transparent)', 'var(--color-accent)'][bin];
+      return `<td><span class="cell num" style="background:${bg};color:${bin === 3 ? 'var(--color-accent-ink)' : 'var(--color-ink)'}">${v.toFixed(1)}</span></td>`;
+    }).join('') + '</tr>';
+  });
+  $('#heat').innerHTML = h + '</tbody>';
+})();
+
+/* waves */
+(function () {
+  const R = [
+    ['2017', 'AfD enters the Bundestag with 12.6%. Marine Le Pen reaches the French presidential run-off.'],
+    ['2018', 'Lega joins Italy’s government and Salvini closes ports to rescue ships. Front National renames itself Rassemblement National.'],
+    ['2019', 'Vox becomes the first radical-right party in Spain’s parliament since the return of democracy.'],
+    ['2022', 'Le Pen wins 41.5% in the run-off. Sweden Democrats become Sweden’s second-largest party. Giorgia Meloni becomes Italy’s prime minister.'],
+    ['2023', 'Geert Wilders’ PVV comes first in the Dutch election with 23.5%.'],
+    ['2024', 'RN wins the European election in France with 31.4%. FPÖ comes first in Austria with 28.8%. Trump wins a second term, this time with the popular vote.'],
+    ['2025', 'AfD doubles its result to 20.8% and becomes Germany’s second-largest party. Chega becomes the second-largest party in Portugal.']];
+  $('#recent').innerHTML = R.map(([y, t]) => `<li><time datetime="${y}">${y}</time><p>${t}</p></li>`).join('');
+})();
+
+/* effect bars */
+function bars(node, data, max) {
+  const mx = max || Math.max(...data.map((d) => Math.abs(d[1])));
+  node.innerHTML = data.map(([lab, v, sig]) => {
+    const w = Math.abs(v) / mx * 50, left = v >= 0 ? 50 : 50 - w;
+    return `<div class="bar ${sig ? '' : 'ns'}"><span>${lab}</span><div class="track"><i class="fill" style="left:${left}%;width:${w}%;background:${v >= 0 ? 'var(--color-accent)' : 'var(--color-other)'}"></i></div><span class="val">${v > 0 ? '+' : ''}${v.toFixed(1)}</span></div>`;
+  }).join('');
+}
+bars($('#euBars'), D.eu_eff); bars($('#usBars'), D.us_eff);
+$('#euN').textContent = `${D.eu_n.toLocaleString('en')} voters, 14 countries. Percentage points; warm means more likely to vote radical right.`;
+$('#usN').textContent = `${D.us_model.n.toLocaleString('en')} Harris and Trump voters. Percentage points; warm means more likely to vote Trump.`;
+$('#kImm').textContent = '+' + D.eu_eff[0][1].toFixed(1);
+$('#kCol').textContent = Math.round(D.us_desc['University degree'][0] * 100) + '%';
+$('#kCol2').textContent = Math.round(D.us_desc['University degree'][1] * 100) + '%';
+
+/* bubbles */
+const order = ['DE', 'SE', 'DK', 'CZ', 'FR', 'US', 'USP'];
+let curWords = 'DE';
+function cloud(node, list) {
+  const zs = list.map((d) => Math.abs(d[1])), mx = Math.max(...zs), mn = Math.min(...zs);
+  const items = list.map(([w, z], i) => ({ w, f: (Math.abs(z) - mn) / (mx - mn || 1), i }));
+  const shuffled = items.slice().sort((a, b) => ((a.i * 37) % 11) - ((b.i * 37) % 11));
+  node.innerHTML = shuffled.map(({ w, f, i }) => {
+    const size = 15 + Math.sqrt(f) * 33, dx = ((i * 7) % 11) - 5, dy = ((i * 5) % 13) - 6;
+    return `<span class="w${f < 0.25 ? ' small' : ''}" style="--dur:${5 + (i % 5)}s;--delay:-${((i * 0.61) % 6).toFixed(2)}s;--dx:${dx}px;--dy:${dy}px"><span style="font-size:${size.toFixed(1)}px">${w}</span></span>`;
+  }).join('');
+}
+const AG = {
+  DK: ['agDK', 'Migration comes up more in their speeches', 'Share of Folketing speeches that mention immigration, asylum, refugees, foreigners or Islam, 2005 to 2018.', true],
+  SE: ['agSE', 'Up to half of their speeches touch migration', 'Share of Riksdag speeches that mention immigration, asylum, refugees, foreigners or Islam, from 2010, when Sweden Democrats entered parliament, to 2018.', true],
+  FR: ['agFR', 'Migration takes twice the space in their manifestos', 'Share of French manifesto sentences on each topic, 2017 to 2024, sorted by a machine-learning classifier.', false],
+  US: ['agUS', 'Trump talks about migration far more', 'How often migration words appear in each speech or platform: immigration, migrants, illegal aliens, borders, deportation, asylum, refugees.', false]
+};
+AG.USP = AG.US;
+function showAgenda(k) {
+  const a = AG[k], sec = $('#words-agenda');
+  sec.hidden = !a; if (!a) return;
+  ['agDK', 'agSE', 'agFR', 'agUS'].forEach((id) => { $('#' + id).hidden = id !== a[0]; });
+  $('#agTitle').textContent = a[1]; $('#agText').textContent = a[2]; $('#agLegend').hidden = !a[3];
+}
+function showWords(k) {
+  curWords = k; const w = D.words[k];
+  document.querySelectorAll('#wordTabs .chip').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === k)));
+  $('#rrHead').textContent = w.rr + ' say more often'; $('#msHead').textContent = w.ot + ' say more often';
+  $('#wordSrc').textContent = 'Source: ' + w.src + '. Bigger word, more distinctive. Hover a word to bring it closer. Names and procedural words removed.';
+  cloud($('#cloudR'), w.rrw); cloud($('#cloudM'), w.otw); showAgenda(k);
+}
+$('#wordTabs').innerHTML = order.map((k) => `<button class="chip" type="button" role="tab" data-k="${k}">${D.words[k].label}</button>`).join('');
+$('#wordTabs').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) showWords(b.dataset.k); });
+$('#pause').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); e.currentTarget.textContent = on ? 'Play the bubbles' : 'Pause the bubbles'; document.querySelectorAll('.wordfield').forEach((f) => f.classList.toggle('paused', on)); });
+
+/* migration small multiples */
+(function () {
+  const box = $('#mig'), names = { Denmark: "Danish People’s Party", Sweden: 'Sweden Democrats' };
+  ['Denmark', 'Sweden'].forEach((c) => {
+    const p = document.createElement('div'); p.id = 'ag' + (c === 'Denmark' ? 'DK' : 'SE'); p.className = 'glass pane mini sec'; p.style.gap = 'var(--space-sm)'; p.innerHTML = `<h3>${c}</h3><p class="cap" style="margin:0">${names[c]} against other parties</p>`;
+    const s = el('svg', { viewBox: '0 0 600 280', class: 'chart', role: 'img', 'aria-label': `Chart: share of speeches mentioning migration in ${c}, 2005 to 2018` });
+    const L = 40, R = 12, T = 12, B = 28, W = 600, H = 280, yrs = Object.keys(D.mig[c]).map(Number);
+    const x = (y) => L + (y - 2005) / 13 * (W - L - R), y = (v) => T + (1 - v / 0.55) * (H - T - B);
+    [0, 0.25, 0.5].forEach((t) => { el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: 'var(--color-rule)' }, s); el('text', { x: L - 6, y: y(t) + 4, 'text-anchor': 'end' }, s).textContent = Math.round(t * 100) + '%'; });
+    [2005, 2010, 2015, 2018].forEach((yr) => { el('text', { x: x(yr), y: H - 6, 'text-anchor': 'middle' }, s).textContent = yr; });
+    [[1, 'var(--color-other)'], [0, 'var(--color-accent)']].forEach(([i, col]) => {
+      const pts = yrs.filter((yr) => D.mig[c][yr][i] != null).map((yr) => [x(yr), y(D.mig[c][yr][i])]);
+      el('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, s);
+      pts.forEach(([a, b]) => el('circle', { cx: a, cy: b, r: 2.6, fill: col }, s));
+    });
+    p.appendChild(s); box.appendChild(p);
+  });
+})();
+
+/* France topics and US migration */
+(function () {
+  const g = D.topics, keys = ['Immigration', 'Law and Crime', 'Defense', 'Environment'];
+  const grp = [['Radical right (RN/FN, Reconquête)', 'Radical right', 'var(--color-accent)'], ['Mainstream (PS, LR, Renaissance, Greens…)', 'Mainstream', 'var(--color-other)'], ['Radical left (LFI, PCF, LO)', 'Radical left', 'var(--color-third)']];
+  let h = '';
+  keys.forEach((k) => { h += `<p class="cap" style="color:var(--color-ink);margin-top:var(--space-xs)">${k}</p>`;
+    grp.forEach(([gk, lab, col]) => { const v = g[gk][k] || 0; h += `<div class="bar"><span>${lab}</span><div class="track left"><i class="fill" style="left:0;width:${v / 0.09 * 100}%;background:${col}"></i></div><span class="val">${(v * 100).toFixed(1)}%</span></div>`; }); });
+  $('#frTopics').innerHTML = h;
+  const m = [['Trump_2016.txt', 'Trump, 2016 convention', 1], ['Trump_2024.txt', 'Trump, 2024 convention', 1], ['trump_i_2017.txt', 'Trump, 2017 inaugural', 1], ['trump_i_2025.txt', 'Trump, 2025 inaugural', 1], ['Untitled.txt', 'Republican platform 2024', 1], ['biden_2020.txt', 'Biden, 2020 convention', 0], ['Kamala_2024.txt', 'Harris, 2024 convention', 0], ['DEM_platform_2024.txt', 'Democratic platform 2024', 0]];
+  const mx = Math.max(...Object.values(USMIG));
+  $('#usMig').innerHTML = m.map(([f, lab, r]) => `<div class="bar"><span>${lab}</span><div class="track left"><i class="fill" style="left:0;width:${USMIG[f] / mx * 100}%;background:${r ? 'var(--color-accent)' : 'var(--color-other)'}"></i></div><span class="val">${USMIG[f].toFixed(1)}</span></div>`).join('');
+})();
+
+/* counter tab figures */
+(function () {
+  const P = [['USA, guessed', 30, 1], ['USA, real', 10, 0], ['Sweden, guessed', 27, 1], ['Sweden, real', 18, 0]];
+  $('#perc').innerHTML = P.map(([l, v, g]) => `<div class="bar"><span>${l}</span><div class="track left"><i class="fill" style="left:0;width:${v / 30 * 100}%;background:${g ? 'var(--color-accent)' : 'var(--color-other)'}"></i></div><span class="val">${v}%</span></div>`).join('');
+  const tw = ['invasion', 'illegal', 'mass', 'so-called', 'Brussels', 'civilisation', 'identity', 'Islamists', 'borders', 'heritage'];
+  $('#threatWords').innerHTML = tw.map((w) => `<span class="chip">${w}</span>`).join('');
+})();
+
+/* quiz */
+const Q = {
+  EU: [
+    { id: 'cntry', type: 'select', q: 'Which country do you live in, or know best?', opts: [['AT', 'Austria'], ['BE', 'Belgium'], ['DE', 'Germany'], ['ES', 'Spain'], ['FI', 'Finland'], ['FR', 'France'], ['GB', 'United Kingdom'], ['GR', 'Greece'], ['IT', 'Italy'], ['NL', 'Netherlands'], ['NO', 'Norway'], ['PT', 'Portugal'], ['SE', 'Sweden'], ['CH', 'Switzerland']], def: 'DE' },
+    { id: 'imbgeco_', type: 'range', q: "Is immigration bad or good for your country’s economy?", lo: 'Bad', hi: 'Good', label: (v) => v < 5 ? 'Seeing immigration as bad for the economy' : 'Seeing immigration as good for the economy' },
+    { id: 'imueclt_', type: 'range', q: 'Is cultural life undermined or enriched by people coming from other countries?', lo: 'Undermined', hi: 'Enriched', label: (v) => v < 5 ? 'Feeling culture is undermined' : 'Feeling culture is enriched' },
+    { id: 'imwbcnt_', type: 'range', q: 'Do immigrants make your country a worse or a better place to live?', lo: 'Worse', hi: 'Better', label: (v) => v < 5 ? 'Thinking immigrants make it worse' : 'Thinking immigrants make it better' },
+    { id: 'trstplt_', type: 'range', q: 'How much do you trust politicians?', lo: 'Not at all', hi: 'Completely', label: (v) => v < 4 ? 'Low trust in politicians' : 'Trust in politicians' },
+    { id: 'stfdem', type: 'range', q: 'How satisfied are you with how democracy works in your country?', lo: 'Not at all', hi: 'Completely', label: (v) => v < 5 ? 'Dissatisfied with democracy' : 'Satisfied with democracy' },
+    { id: 'redistr', type: 'chips', q: '“The government should reduce differences in income levels.”', opts: [[1, 'Agree strongly'], [2, 'Agree'], [3, 'Neither'], [4, 'Disagree'], [5, 'Disagree strongly']], label: (v) => v >= 4 ? 'Opposing redistribution' : 'Supporting redistribution' },
+    { id: 'age', type: 'number', q: 'Your age', min: 18, max: 90, label: (v) => v < 40 ? 'Younger age' : 'Older age' },
+    { id: 'female', type: 'chips', q: 'Gender', opts: [[0, 'Man'], [1, 'Woman'], [null, 'Other or prefer not to say']], label: (v) => v === 1 ? 'Being a woman' : 'Being a man' },
+    { id: 'tertiary', type: 'chips', q: 'Do you have a university degree?', opts: [[1, 'Yes'], [0, 'No']], label: (v) => v ? 'Having a degree' : 'No degree' },
+    { id: 'hard_income', type: 'chips', q: "How do you feel about your household’s income?", opts: [[1, 'Living comfortably'], [2, 'Coping'], [3, 'Difficult'], [4, 'Very difficult']], label: (v) => v >= 3 ? 'Struggling on income' : 'Coping on income' },
+    { id: 'rural', type: 'chips', q: 'Where do you live?', opts: [[0, 'City, suburb or town'], [1, 'Village or countryside']], label: (v) => v ? 'Living in the countryside' : 'Living in a city or town' }],
+  US: [
+    { id: 'imm_level', type: 'chips', q: 'Should the number of immigrants allowed into the US be', opts: [[1, 'Increased a lot'], [2, 'Increased a little'], [3, 'Kept the same'], [4, 'Decreased a little'], [5, 'Decreased a lot']], label: (v) => v >= 4 ? 'Wanting less immigration' : 'Not wanting less immigration' },
+    { id: 'wall', type: 'chips', q: 'A wall on the border with Mexico', opts: [[1, 'Favour'], [0.5, 'Neither'], [0, 'Oppose']], label: (v) => v === 1 ? 'Favouring the wall' : (v === 0 ? 'Opposing the wall' : 'Undecided on the wall') },
+    { id: 'distrust_gov', type: 'chips', q: 'How often can you trust the federal government to do what is right?', opts: [[1, 'Always'], [2, 'Most of the time'], [3, 'Half the time'], [4, 'Some of the time'], [5, 'Never']], label: (v) => v >= 4 ? 'Distrusting the government' : 'Trusting the government' },
+    { id: 'corrupt', type: 'chips', q: 'How many people running the government are corrupt?', opts: [[1, 'None'], [2, 'A few'], [3, 'About half'], [4, 'Most'], [5, 'All']], label: (v) => v >= 4 ? 'Seeing most officials as corrupt' : 'Seeing few officials as corrupt' },
+    { id: 'econ_worse', type: 'chips', q: 'Over the past year, the national economy has', opts: [[1, 'Got much better'], [2, 'Got better'], [3, 'Stayed the same'], [4, 'Got worse'], [5, 'Got much worse']], label: (v) => v >= 4 ? 'Seeing the economy as worse' : 'Seeing the economy as stable' },
+    { id: 'church', type: 'chips', q: 'How often do you attend religious services?', opts: [[1, 'Never'], [2, 'A few times a year'], [3, 'Monthly'], [4, 'Almost weekly'], [5, 'Weekly']], label: (v) => v >= 3 ? 'Attending church regularly' : 'Rarely attending church' },
+    { id: 'age', type: 'number', q: 'Your age', min: 18, max: 80, label: (v) => v < 40 ? 'Younger age' : 'Older age' },
+    { id: 'female', type: 'chips', q: 'Gender', opts: [[0, 'Man'], [1, 'Woman'], [null, 'Other or prefer not to say']], label: (v) => v === 1 ? 'Being a woman' : 'Being a man' },
+    { id: 'college', type: 'chips', q: "Do you have a bachelor’s degree or higher?", opts: [[1, 'Yes'], [0, 'No']], label: (v) => v ? 'Having a degree' : 'No degree' },
+    { id: 'rural', type: 'chips', q: 'Do you think of yourself as a', opts: [[0, 'City or suburban person'], [1, 'Small-town or rural person']], label: (v) => v ? 'Small-town or rural identity' : 'City or suburban identity' },
+    { id: 'income', type: 'chips', q: 'Household income a year', opts: [[6, 'Under $30k'], [13, '$30k to 50k'], [17, '$50k to 75k'], [21, '$75k to 100k'], [24, '$100k to 150k'], [26.5, '$150k to 250k'], [28, 'Over $250k']], label: (v) => v >= 24 ? 'Higher income' : 'Lower income' }]
+};
+const MODEL = { EU: D.eu_model, US: D.us_model };
+let region = 'EU', ans = {};
+function avgAnswers(r) { const a = {}, m = MODEL[r].means; Q[r].forEach((q) => { if (q.id === 'cntry') a.cntry = q.def; else if (q.type === 'number' || q.type === 'range') a[q.id] = Math.round(m[q.id]); else { let best = q.opts[0][0], bd = 1e9; q.opts.forEach(([v]) => { if (v === null) return; const d = Math.abs(v - m[q.id]); if (d < bd) { bd = d; best = v; } }); a[q.id] = best; } }); return a; }
+function render() {
+  const box = $('#qs'); box.innerHTML = '';
+  Q[region].forEach((q) => {
+    const d = document.createElement('div'); d.className = 'q'; const qid = 'q-' + region + '-' + q.id;
+    if (q.type === 'select') { d.innerHTML = `<label class="ql" for="${qid}">${q.q}</label><select id="${qid}">${q.opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`; const s = d.querySelector('select'); s.value = ans[q.id]; s.onchange = (e) => { ans[q.id] = e.target.value; calc(); }; }
+    else if (q.type === 'range') { d.innerHTML = `<label class="ql" for="${qid}">${q.q}</label><div class="range"><span>${q.lo}</span><input type="range" id="${qid}" min="0" max="10" step="1" value="${ans[q.id]}"><span>${q.hi}</span></div><p class="cap num" style="margin:0"><span id="${qid}-v">${ans[q.id]}</span> of 10</p>`; d.querySelector('input').oninput = (e) => { ans[q.id] = +e.target.value; $('#' + qid + '-v').textContent = e.target.value; calc(); }; }
+    else if (q.type === 'number') { d.innerHTML = `<label class="ql" for="${qid}">${q.q}</label><input type="number" inputmode="numeric" id="${qid}" min="${q.min}" max="${q.max}" value="${ans[q.id]}" style="width:8rem">`; d.querySelector('input').oninput = (e) => { const v = +e.target.value; if (e.target.value === '' || !isFinite(v)) return; ans[q.id] = Math.max(q.min, Math.min(q.max, v)); calc(); }; }
+    else { d.innerHTML = `<span class="ql" id="${qid}">${q.q}</span><div class="chips" role="group" aria-labelledby="${qid}">${q.opts.map(([v, l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === ans[q.id]}">${l}</button>`).join('')}</div>`;
+      d.querySelector('.chips').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; ans[q.id] = b.dataset.v === 'null' ? null : +b.dataset.v; d.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); calc(); }; }
+    box.appendChild(d);
+  });
+  calc();
+}
+function calc() {
+  const M = MODEL[region], c = M.coef, m = M.means; let z = c.const; const parts = [];
+  Q[region].forEach((q) => { if (q.id === 'cntry') { z += c['cntry_' + ans.cntry] || 0; return; } let v = ans[q.id]; if (v === null || v === undefined) v = m[q.id]; z += c[q.id] * v; if (ans[q.id] !== null) parts.push([q.label(v), c[q.id] * (v - m[q.id])]); });
+  const p = 1 / (1 + Math.exp(-z)); let base;
+  if (region === 'EU') { base = M.share[ans.cntry]; $('#resTitle').textContent = 'Similarity to radical-right voters'; $('#resBase').textContent = `Line: ${Math.round(base * 100)}% of voters in ${Q.EU[0].opts.find((o) => o[0] === ans.cntry)[1]} chose the radical right in our survey.`; }
+  else { base = M.share; $('#resTitle').textContent = 'Similarity to Trump voters'; $('#resBase').textContent = `Line: ${Math.round(base * 100)}% of Harris and Trump voters in the weighted survey chose Trump.`; }
+  $('#resP').textContent = Math.round(p * 100) + '%'; $('#gFill').style.transform = `scaleX(${p})`; $('#gBase').style.left = `calc(${(base * 100).toFixed(1)}% - 1px)`;
+  const up = parts.filter((x) => x[1] > 0.05).sort((a, b) => b[1] - a[1]).slice(0, 3), dn = parts.filter((x) => x[1] < -0.05).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  $('#up').innerHTML = up.length ? up.map((x) => `<li>${x[0]}</li>`).join('') : '<li>Nothing stands out</li>';
+  $('#down').innerHTML = dn.length ? dn.map((x) => `<li>${x[0]}</li>`).join('') : '<li>Nothing stands out</li>';
+}
+function setRegion(r) { region = r; ans = avgAnswers(r); $('#rEU').setAttribute('aria-pressed', String(r === 'EU')); $('#rUS').setAttribute('aria-pressed', String(r === 'US')); render(); }
+$('#rEU').onclick = () => setRegion('EU'); $('#rUS').onclick = () => setRegion('US'); $('#reset').onclick = () => setRegion(region);
+setRegion('EU');
+
+/* stickers: holographic for words, chrome for numbers (approved mix A and C) */
+let sid = 0;
+function holo(text, shape) {
+  const id = 'h' + (sid++), w = Math.max(120, text.length * 15 + 40);
+  const body = shape === 'star'
+    ? `<polygon points="60,4 74,42 116,42 82,66 95,106 60,82 25,106 38,66 4,42 46,42" fill="url(#${id})" stroke="var(--stk-paper)" stroke-width="4"/><text x="60" y="70" text-anchor="middle" font-family="var(--font-display)" font-size="17" fill="var(--stk-ink)">${text}</text>`
+    : `<rect x="3" y="3" width="${w - 6}" height="50" rx="${shape === 'pill' ? 25 : 14}" fill="url(#${id})" stroke="var(--stk-paper)" stroke-width="4"/><text x="${w / 2}" y="35" text-anchor="middle" font-family="var(--font-display)" font-size="20" fill="var(--stk-ink)">${text}</text>`;
+  const vb = shape === 'star' ? '0 0 120 112' : `0 0 ${w} 56`;
+  return `<svg viewBox="${vb}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--holo-1)"/><stop offset=".35" stop-color="var(--holo-2)"/><stop offset=".7" stop-color="var(--holo-3)"/><stop offset="1" stop-color="var(--holo-4)"/></linearGradient></defs>${body}</svg>`;
+}
+function chrome(text, size) {
+  const id = 'c' + (sid++), fs = size || 54, w = Math.round(text.length * fs * 0.62 + 20);
+  return `<svg viewBox="0 0 ${w} ${fs + 16}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chrome-1)"/><stop offset=".46" stop-color="var(--chrome-2)"/><stop offset=".5" stop-color="var(--chrome-3)"/><stop offset=".78" stop-color="var(--chrome-4)"/><stop offset="1" stop-color="var(--chrome-1)"/></linearGradient></defs><text x="${w / 2}" y="${fs}" text-anchor="middle" font-family="var(--font-display)" font-size="${fs}" fill="url(#${id})" stroke="var(--chrome-1)" stroke-width="1.2">${text}</text></svg>`;
+}
+const STICKERS = [
+  ['rise-hero', chrome('1 in 5', 60), 'top:6%;right:3%', 200, -8, true],
+  ['rise-hero', holo('“so-called”', 'pill'), 'bottom:4%;left:30%', 190, 6, true],
+  ['rise-heat', holo('1999', 'star'), 'top:-30px;right:2%', 110, 12, true],
+  ['roots-recent', holo('Brussels?!', 'tag'), 'top:-24px;right:4%', 190, -6, false],
+  ['roots-why', chrome('2015', 64), 'top:-28px;right:6%', 170, 7, true],
+  ['voters-main', chrome('+9.5', 58), 'top:-36px;right:3%', 170, -7, false],
+  ['words-bubbles', holo('invasion!', 'pill'), 'top:-30px;right:20%', 180, 8, false],
+  ['quiz-main', holo('?%', 'star'), 'top:-34px;right:3%', 110, 10, false],
+  ['counter-main', chrome('30% vs 10%', 44), 'top:-30px;right:3%', 260, -5, false],
+  ['method-quiz', holo('p < .05', 'tag'), 'top:-28px;right:4%', 170, 6, true]];
+STICKERS.forEach(([sec, svg, pos, w, rot, hide]) => { const s = document.getElementById(sec); if (!s) return; const d = document.createElement('div'); d.className = 'stk' + (hide ? ' hide-sm' : ''); d.style.cssText = `${pos};width:${w}px;rotate:${rot}deg`; d.innerHTML = svg; s.appendChild(d); });
+
+/* tabs */
+const TABS = ['rise', 'roots', 'voters', 'words', 'quiz', 'counter', 'method'];
+function route() {
+  const h = (location.hash || '').slice(1), cur = TABS.includes(h) ? h : 'rise';
+  document.querySelectorAll('[data-tab]').forEach((t) => { t.hidden = t.dataset.tab !== cur; });
+  document.querySelectorAll('.tabbar a').forEach((a) => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (cur === 'words') showWords(curWords);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
