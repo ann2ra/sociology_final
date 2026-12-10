@@ -385,11 +385,11 @@ footer .wrap { display: grid; gap: var(--space-xs); }
 <div class="tab" data-tab="posters">
   <section class="wrap sec sticky-layer" id="posters-main">
     <div class="split deck-intro">
-      <h2>Five posters, read closely</h2>
-      <div class="sec" style="gap:var(--space-sm)"><p>Real campaign posters from radical-right and far-right parties. For each one: what it says, and what it does to win you over.</p><p class="deck-hint">Scroll down: each poster replaces the one before.</p></div>
+      <h2>Four posters, read closely</h2>
+      <div class="sec" style="gap:var(--space-sm)"><p>Real campaign posters from radical-right parties. For each one: what it says, and what it does to win you over.</p><p class="deck-hint">Scroll down: each poster replaces the one before.</p></div>
     </div>
     <div class="deck" id="deck"></div>
-    <p class="note">Posters are shown for critical analysis. They are the parties’ own campaign material from Germany, Austria, the Netherlands and Italy.</p>
+    <p class="note">Posters are shown for critical analysis. They are the parties’ own campaign material from Germany, Austria and the Netherlands.</p>
   </section>
 </div>
 
@@ -738,12 +738,7 @@ const POSTERS = [
     tr: [['Der Einzige auf eurer Seite', 'The only one on your side'], ['Kickl, eure Wahl', 'Kickl, your choice (Wahl also means election)']],
     keys: [['Populism in five words', '“the only one on your side” means every other politician is against you: the people against the elite.'],
            ['Close and informal', 'eure (“your”, informal plural) talks to voters like friends, not citizens.'],
-           ['Looks mainstream', 'a calm face, suit and white background make a radical message look ordinary and safe.']] },
-  { img: 'posters/casapound-distefano.jpg', alt: 'CasaPound poster: Simone Di Stefano looking into the distance, slogan Italy first, rally at Piazza Pantheon', title: 'CasaPound, Italy', who: 'Simone Di Stefano, closing election rally',
-    tr: [['Prima l’Italia', 'Italy first'], ['Chiusura campagna elettorale', 'Closing of the election campaign'], ['#DirezioneParlamento', '#HeadingToParliament'], ['1 marzo ore 18:00, Roma Piazza Pantheon', '1 March, 6 pm, Pantheon Square, Rome']],
-    keys: [['Further right than the rest', 'CasaPound openly calls itself neo-fascist; it is extreme right, not just radical right.'],
-           ['“X first”', 'the same nationalist formula as “America First”: put the nation ahead of everyone else.'],
-           ['The leader’s gaze', 'shot from below, looking to the horizon, he is staged as a man of destiny, next to a symbolic Roman landmark.']] }
+           ['Looks mainstream', 'a calm face, suit and white background make a radical message look ordinary and safe.']] }
 ];
 function posterHTML(p) { return `<figure class="poster"><img src="${p.img}" alt="${p.alt}" loading="lazy"></figure>`; }
 function sheetHTML(p) {
