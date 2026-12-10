@@ -182,6 +182,38 @@ table.heat { width: 100%; min-width: 620px; border-collapse: collapse; font-vari
 #words-agenda { margin-top: calc(var(--space-lg) - var(--section-gap)); gap: var(--space-lg); }
 #words-agenda h2 { font-size: var(--text-2xl); max-width: 30ch; }
 #words-agenda .split { align-items: end; }
+/* posters: a stack that changes as you scroll */
+.deck-intro { display: grid; gap: var(--space-md); }
+.deck { display: grid; gap: var(--space-2xl); }
+.slide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; }
+.poster { margin: 0; border-radius: var(--radius-inner); overflow: hidden; box-shadow: 0 30px 60px -30px var(--glass-shade); background: var(--color-paper-2); }
+.poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sheet { padding: var(--space-xl); display: grid; gap: var(--space-md); align-content: start; }
+.sheet h3 { font-size: var(--text-xl); }
+.sheet .party { font-size: var(--text-sm); color: var(--color-muted); }
+.tr { margin: 0; display: grid; gap: var(--space-xs); }
+.tr div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); font-size: var(--text-sm); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
+.tr dt { font-weight: 600; color: var(--color-ink); font-style: italic; }
+.tr dd { margin: 0; color: var(--color-ink-2); }
+.keys { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); }
+.keys b { color: var(--color-ink); }
+.deck-hint { font-size: var(--text-sm); color: var(--color-muted); }
+/* stacked mode, switched on by script when motion is allowed */
+.stacked .deck { display: block; position: relative; height: calc(var(--n) * 90dvh); }
+.stacked .stage { position: sticky; top: var(--space-lg); height: calc(100dvh - 140px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); }
+.stacked .pile { position: relative; min-height: 0; overflow: clip; border-radius: var(--radius-card); }
+.stacked .pile > * { position: absolute; inset: 0; will-change: transform; }
+.stacked .pile.posters .poster { display: grid; place-items: center; }
+.stacked .pile.posters .poster img { max-height: 100%; width: auto; max-width: 100%; }
+.stacked .pile.sheets .sheet { overflow: auto; background: var(--color-paper-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.stacked .pile.posters .poster { background: var(--color-paper-2); border-radius: var(--radius-card); }
+@media (max-width: 60rem) {
+  .slide { grid-template-columns: minmax(0, 1fr); }
+  .stacked .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 45fr) minmax(0, 55fr); gap: var(--space-sm); height: calc(100dvh - 120px); }
+  .sheet { padding: var(--space-lg); }
+  .tr div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+}
+
 /* small multiples */
 .mini h3 { font-size: var(--text-lg); }
 
@@ -253,7 +285,7 @@ footer .wrap { display: grid; gap: var(--space-xs); }
 </div></header>
 
 <nav class="tabbar glass" aria-label="Tabs">
-  <a href="#rise">Rise</a><a href="#roots">History</a><a href="#voters">Voters</a><a href="#words">Words</a><a href="#quiz">Quiz</a><a href="#counter">Counter</a><a href="#method">Method</a>
+  <a href="#rise">Rise</a><a href="#roots">History</a><a href="#voters">Voters</a><a href="#words">Words</a><a href="#posters">Posters</a><a href="#quiz">Quiz</a><a href="#counter">Counter</a><a href="#method">Method</a>
 </nav>
 
 <main>
@@ -346,6 +378,18 @@ footer .wrap { display: grid; gap: var(--space-xs); }
     <div id="mig"></div>
     <div class="glass pane sec" id="agFR" style="gap:var(--space-md)"><h3>Share of manifesto sentences by topic</h3><div class="bars" id="frTopics"></div></div>
     <div class="glass pane sec" id="agUS" style="gap:var(--space-md)"><h3>Migration words per 10,000 words</h3><div class="bars" id="usMig"></div></div>
+  </section>
+</div>
+
+<!-- POSTERS -->
+<div class="tab" data-tab="posters">
+  <section class="wrap sec sticky-layer" id="posters-main">
+    <div class="split deck-intro">
+      <h2>Five posters, read closely</h2>
+      <div class="sec" style="gap:var(--space-sm)"><p>Real campaign posters from radical-right and far-right parties. For each one: what it says, and what it does to win you over.</p><p class="deck-hint">Scroll down: each poster replaces the one before.</p></div>
+    </div>
+    <div class="deck" id="deck"></div>
+    <p class="note">Posters are shown for critical analysis. They are the parties’ own campaign material from Germany, Austria, the Netherlands and Italy.</p>
   </section>
 </div>
 
@@ -672,8 +716,71 @@ const STICKERS = [
   ['method-quiz', holo('p < .05', 'tag'), 'top:-28px;right:4%', 170, 6, true]];
 STICKERS.forEach(([sec, svg, pos, w, rot, hide]) => { const s = document.getElementById(sec); if (!s) return; const d = document.createElement('div'); d.className = 'stk' + (hide ? ' hide-sm' : ''); d.style.cssText = `${pos};width:${w}px;rotate:${rot}deg`; d.innerHTML = svg; s.appendChild(d); });
 
+
+/* posters */
+const POSTERS = [
+  { img: 'posters/afd-schmiedel.jpg', alt: 'AfD poster: candidate Catherine Schmiedel smiling, arms crossed, slogan End asylum abuse', title: 'AfD, Germany', who: 'Candidate Catherine Schmiedel',
+    tr: [['Asylmissbrauch beenden!', 'End asylum abuse!'], ['Komm, wir retten unsere Heimat!', 'Come on, let’s save our homeland!']],
+    keys: [['A face that disarms', 'a smiling candidate who does not fit the image of an anti-immigration party makes the message look moderate and hard to call racist.'],
+           ['“Abuse” does the work', 'the poster never says asylum seekers are the problem, but the word frames asylum itself as cheating.'],
+           ['Homeland in danger', '“save our Heimat” is an emotional, almost romantic word for home, and “save” suggests it is already being lost.']] },
+  { img: 'posters/fpo-vilimsky.jpg', alt: 'FPÖ poster: Harald Vilimsky pulling apart blue EU-flag curtains in front of an Austrian flag', title: 'FPÖ, Austria', who: 'Harald Vilimsky, European election, 9 June 2024',
+    tr: [['Vorhang auf für unser Österreich', 'Curtain up for our Austria'], ['Frei. Sicher. Neutral.', 'Free. Safe. Neutral.'], ['FPÖ-Spitzenkandidat', 'FPÖ lead candidate']],
+    keys: [['The EU as a curtain', 'the European flag is drawn as fabric that hides Austria; the candidate pulls it aside to reveal the national flag.'],
+           ['“Our”, on yellow tape', 'the one word set apart is unser: the campaign is about who “we” are, and by implication who is not.'],
+           ['Folk costume, friendly grin', 'a traditional waistcoat signals rooted national identity in a cheerful, unthreatening way.']] },
+  { img: 'posters/pvv-wilders.jpg', alt: 'PVV poster: Geert Wilders pointing at the viewer in front of a Dutch flag, one week to go', title: 'PVV, Netherlands', who: 'Party leader Geert Wilders',
+    tr: [['Nog 1 week!', 'One week to go!'], ['Jouw stem maakt het verschil!', 'Your vote makes the difference!'], ['Stem PVV', 'Vote PVV'], ['Partij voor de Vrijheid', 'Party for Freedom']],
+    keys: [['The pointing finger', 'borrowed from old “I want you” recruitment posters, it speaks to you personally and asks for action.'],
+           ['Urgency', 'a countdown turns voting into a deadline you could miss.'],
+           ['The party is one man', 'Wilders’ face fills the poster; the PVV formally has a single member, Wilders himself.']] },
+  { img: 'posters/fpo-kickl.jpg', alt: 'FPÖ poster: Herbert Kickl in a suit, slogan The only one on your side', title: 'FPÖ, Austria', who: 'Party leader Herbert Kickl',
+    tr: [['Der Einzige auf eurer Seite', 'The only one on your side'], ['Kickl, eure Wahl', 'Kickl, your choice (Wahl also means election)']],
+    keys: [['Populism in five words', '“the only one on your side” means every other politician is against you: the people against the elite.'],
+           ['Close and informal', 'eure (“your”, informal plural) talks to voters like friends, not citizens.'],
+           ['Looks mainstream', 'a calm face, suit and white background make a radical message look ordinary and safe.']] },
+  { img: 'posters/casapound-distefano.jpg', alt: 'CasaPound poster: Simone Di Stefano looking into the distance, slogan Italy first, rally at Piazza Pantheon', title: 'CasaPound, Italy', who: 'Simone Di Stefano, closing election rally',
+    tr: [['Prima l’Italia', 'Italy first'], ['Chiusura campagna elettorale', 'Closing of the election campaign'], ['#DirezioneParlamento', '#HeadingToParliament'], ['1 marzo ore 18:00, Roma Piazza Pantheon', '1 March, 6 pm, Pantheon Square, Rome']],
+    keys: [['Further right than the rest', 'CasaPound openly calls itself neo-fascist; it is extreme right, not just radical right.'],
+           ['“X first”', 'the same nationalist formula as “America First”: put the nation ahead of everyone else.'],
+           ['The leader’s gaze', 'shot from below, looking to the horizon, he is staged as a man of destiny, next to a symbolic Roman landmark.']] }
+];
+function posterHTML(p) { return `<figure class="poster"><img src="${p.img}" alt="${p.alt}" loading="lazy"></figure>`; }
+function sheetHTML(p) {
+  return `<article class="glass sheet"><div><h3>${p.title}</h3><p class="party">${p.who}</p></div>
+    <dl class="tr">${p.tr.map(([o, e]) => `<div><dt lang="und">${o}</dt><dd>${e}</dd></div>`).join('')}</dl>
+    <ul class="keys">${p.keys.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join('')}</ul></article>`;
+}
+(function () {
+  const deck = $('#deck'), sec = $('#posters-main');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { deck.innerHTML = POSTERS.map((p) => `<div class="slide">${posterHTML(p)}${sheetHTML(p)}</div>`).join(''); return; }
+  sec.classList.add('stacked'); deck.style.setProperty('--n', POSTERS.length);
+  deck.innerHTML = `<div class="stage"><div class="pile posters">${POSTERS.map(posterHTML).join('')}</div><div class="pile sheets">${POSTERS.map(sheetHTML).join('')}</div></div>`;
+  const ps = deck.querySelectorAll('.pile.posters > *'), ss = deck.querySelectorAll('.pile.sheets > *');
+  ps.forEach((e, i) => { e.style.zIndex = i + 1; }); ss.forEach((e, i) => { e.style.zIndex = i + 1; });
+  let ticking = false;
+  function update() {
+    ticking = false; if (deck.closest('[data-tab]').hidden) return;
+    const r = deck.getBoundingClientRect(), span = deck.offsetHeight - window.innerHeight * 0.75;
+    const pos = Math.max(0, Math.min(POSTERS.length - 1, (-r.top / Math.max(1, span)) * (POSTERS.length - 1)));
+    for (let i = 0; i < POSTERS.length; i++) {
+      const p = Math.max(0, Math.min(1, pos - i + 1));               // 0 waiting, 1 in place
+      const over = Math.max(0, Math.min(1, pos - i));                 // how far the next one has covered it
+      const e = 1 - Math.pow(1 - p, 3);
+      ps[i].style.transform = i === 0 ? `scale(${1 - over * 0.06})` : `translateY(${(1 - e) * 105}%) scale(${1 - over * 0.06})`;
+      ps[i].style.opacity = String(1 - over * 0.5);
+      ss[i].style.transform = i === 0 ? `translateY(${over * 10}px)` : `translateY(${-(1 - e) * 24}px)`;
+      ss[i].style.clipPath = i === 0 ? 'none' : `inset(0 0 ${((1 - e) * 100).toFixed(2)}% 0 round 28px)`;
+      const gone = i < POSTERS.length - 1 && pos >= i + 1.98; ps[i].style.visibility = gone ? 'hidden' : ''; ss[i].style.visibility = gone ? 'hidden' : '';
+    }
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update); window.addEventListener('hashchange', () => setTimeout(update, 50)); update();
+})();
+
 /* tabs */
-const TABS = ['rise', 'roots', 'voters', 'words', 'quiz', 'counter', 'method'];
+const TABS = ['rise', 'roots', 'voters', 'words', 'posters', 'quiz', 'counter', 'method'];
 function route() {
   const h = (location.hash || '').slice(1), cur = TABS.includes(h) ? h : 'rise';
   document.querySelectorAll('[data-tab]').forEach((t) => { t.hidden = t.dataset.tab !== cur; });
