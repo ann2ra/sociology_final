@@ -385,11 +385,11 @@ footer .wrap { display: grid; gap: var(--space-xs); }
 <div class="tab" data-tab="posters">
   <section class="wrap sec sticky-layer" id="posters-main">
     <div class="split deck-intro">
-      <h2>Four posters, read closely</h2>
-      <div class="sec" style="gap:var(--space-sm)"><p>Real campaign posters from radical-right parties. For each one: what it says, and what it does to win you over.</p><p class="deck-hint">Scroll down: each poster replaces the one before.</p></div>
+      <h2>Six posters, read closely</h2>
+      <div class="sec" style="gap:var(--space-sm)"><p>Real campaign posters from radical-right parties and the Trump campaign. For each one: what it says, and what it does to win you over.</p><p class="deck-hint">Scroll down: each poster replaces the one before.</p></div>
     </div>
     <div class="deck" id="deck"></div>
-    <p class="note">Posters are shown for critical analysis. They are the parties’ own campaign material from Germany, Austria and the Netherlands.</p>
+    <p class="note">Posters are shown for critical analysis. They are the parties’ own campaign material from Germany, Austria, the Netherlands and the United States.</p>
   </section>
 </div>
 
@@ -738,7 +738,17 @@ const POSTERS = [
     tr: [['Der Einzige auf eurer Seite', 'The only one on your side'], ['Kickl, eure Wahl', 'Kickl, your choice (Wahl also means election)']],
     keys: [['Populism in five words', '“the only one on your side” means every other politician is against you: the people against the elite.'],
            ['Close and informal', 'eure (“your”, informal plural) talks to voters like friends, not citizens.'],
-           ['Looks mainstream', 'a calm face, suit and white background make a radical message look ordinary and safe.']] }
+           ['Looks mainstream', 'a calm face, suit and white background make a radical message look ordinary and safe.']] },
+  { img: 'posters/trump-maga.jpg', alt: 'Trump campaign poster: black-and-white Trump raising his fist, red Make America Great Again cap reading 45-47, slogan and his signature', title: 'Trump campaign, USA', who: 'Poster paid for by Trump National Committee JFC',
+    tr: [['Make America Great Again!', 'The main slogan of all three Trump campaigns'], ['45-47 (on the cap)', '45th and 47th president'], ['TRUMP', 'The name, set larger than anything else']],
+    keys: [['“Again” sells the past', 'the slogan says the country was great once and has been lost, without saying when or what exactly.'],
+           ['The raised fist', 'it recalls his fist after the July 2024 assassination attempt: the leader as a fighter who survived for you.'],
+           ['The man is the message', 'a black-and-white portrait like a monument, his name and his signature; there is no party and no policy on the poster.']] },
+  { img: 'posters/trump-yard-sign.jpg', alt: 'Yard sign reading Trump secure border, Kamala open border 2024, next to a Harris Walz sign', title: 'Trump campaign, USA', who: 'Yard sign, 2024 presidential election',
+    tr: [['Trump: Secure border', 'Trump means a protected border'], ['Kamala: Open border', 'Harris means no border control'], ['2024', 'Election year']],
+    keys: [['A false either-or', 'the whole election is reduced to one choice: safety or chaos. No other issue exists on the sign.'],
+           ['Red against blue', 'the two names sit in the two party colours, so the sign reads at a glance from a passing car.'],
+           ['First name only', 'calling Harris “Kamala” makes her sound less presidential, while Trump keeps his surname.']] }
 ];
 function posterHTML(p) { return `<figure class="poster"><img src="${p.img}" alt="${p.alt}" loading="lazy"></figure>`; }
 function sheetHTML(p) {
