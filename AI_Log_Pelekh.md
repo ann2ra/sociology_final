@@ -6,7 +6,7 @@
 
 ## 1. Tool / tier / date
 
-Claude (Claude app, model Claude Opus 5.5), plan: ________ (fill in from Settings > Billing). 2026-11-03 to 2026-12-11.
+Claude (Claude app, model Claude Opus 5.5), Pro plan (paid). 2026-11-03 to 2026-12-11.
 
 ## 2. Exact prompts used (verbatim, in order)
 
@@ -62,6 +62,6 @@ Iterative work; I steered, rejected and changed the AI's proposals at many point
 
 **Claim:** the AI wrote on the site (History tab) that AfD entered the Bundestag in 2017 with 12.6% of the vote.
 
-**Source checked against:** ________ (for example the official result of the Federal Returning Officer, bundeswahlleiterin.de, Bundestag election 2017, second votes)
+**Source checked against:** official result of the Federal Returning Officer (Bundeswahlleiterin, bundeswahlleiterin.de), Bundestag election 2017, second votes.
 
-**Result:** ________ (confirmed / not confirmed, and the exact figure from the source)
+**Result:** Confirmed. The official result gives AfD 12.6%, the same figure as on our site.
